@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>خطة الانضباط المدرسي في شهر رمضان | الصف الثاني الابتدائي</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{ font-family:'Tajawal',sans-serif; }
+    .bg-ramadan{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(167,139,250,.22), transparent 60%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(99,102,241,.18), transparent 60%),
+                  linear-gradient(135deg,#f7f2ff 0%,#efe7ff 45%,#f7f2ff 100%);
+    }
+    .card{
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(124,58,237,.18);
+      box-shadow: 0 12px 28px rgba(76,29,149,.10);
+      backdrop-filter: blur(6px);
+    }
+    .chip{ border:1px solid rgba(124,58,237,.22); }
+    .soft{ border:1px dashed rgba(124,58,237,.28); }
+    @media print{
+      .no-print{ display:none !important; }
+      body{ background:white !important; }
+      .card{ box-shadow:none !important; background:white !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-ramadan text-slate-800">
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto px-4 pt-6">
+    <div class="card rounded-3xl p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="chip rounded-full px-3 py-1 text-sm bg-white/70">🌙 خطة رمضان</span>
+            <span class="chip rounded-full px-3 py-1 text-sm bg-white/70">📘 الصف الثاني الابتدائي</span>
+            <span class="chip rounded-full px-3 py-1 text-sm bg-white/70">⭐ انضباط + قرآن + أذكار + مذاكرة</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold mt-2 text-violet-900">
+            خطة الانضباط المدرسي في شهر رمضان المبارك
+          </h1>
+          <p class="mt-2 text-slate-700 leading-relaxed">
+            إعداد وتصميم: <span class="font-bold text-violet-900">قبل عيشة الثباتي</span>
+            <span class="mx-2 text-slate-400">|</span>
+            <span id="today"></span>
+          </p>
+        </div>
+
+        <div class="no-print flex flex-col sm:flex-row gap-2">
+          <button id="resetBtn" class="px-4 py-2 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 font-bold">
+            إعادة تعيين البيانات
+          </button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-bold">
+            🖨️ طباعة / حفظ PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Info -->
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="soft rounded-2xl p-3 bg-white/60">
+          <label class="text-sm font-bold text-violet-900">اسم الطالبة</label>
+          <input id="studentName" class="mt-2 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80 outline-none focus:ring-2 focus:ring-violet-300" placeholder="اكتبي اسم الطالبة هنا"/>
+        </div>
+        <div class="soft rounded-2xl p-3 bg-white/60">
+          <label class="text-sm font-bold text-violet-900">الشعبة / الفصل</label>
+          <input id="className" class="mt-2 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80 outline-none focus:ring-2 focus:ring-violet-300" placeholder="مثال: 2/أ"/>
+        </div>
+        <div class="soft rounded-2xl p-3 bg-white/60">
+          <label class="text-sm font-bold text-violet-900">اسم وليّ الأمر للتواصل</label>
+          <input id="parentName" class="mt-2 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80 outline-none focus:ring-2 focus:ring-violet-300" placeholder="مثال: أم سارة"/>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Time Plan -->
+    <section class="card rounded-3xl p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-violet-900">⏰ الخطة الزمنية اليومية (قابلة للتعديل)</h2>
+          <p class="text-slate-700 mt-1">اختاري أوقاتًا مناسبة لدوامكم الرمضاني، ثم تُطبّق يوميًا من 1 إلى 19 رمضان (يمكنك تقليلها إلى 18 إذا رغبتِ).</p>
+        </div>
+        <div class="no-print flex gap-2">
+          <button id="fillSuggested" class="px-4 py-2 rounded-xl bg-white border border-violet-200 hover:bg-violet-50 font-bold">اقتراح أوقات</button>
+          <button id="saveTimes" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-bold">حفظ الأوقات</button>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="soft rounded-2xl p-4 bg-white/60">
+          <h3 class="font-extrabold text-violet-900 mb-3">📌 فترات اليوم</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm font-bold">قراءة قرآن</label>
+              <input id="t_quran" class="mt-1 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80" placeholder="مثال: 7:10 - 7:20"/>
+            </div>
+            <div>
+              <label class="text-sm font-bold">أذكار الصباح</label>
+              <input id="t_adhkar" class="mt-1 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80" placeholder="مثال: 7:20 - 7:25"/>
+            </div>
+            <div>
+              <label class="text-sm font-bold">وقت المذاكرة</label>
+              <input id="t_study" class="mt-1 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80" placeholder="مثال: 7:25 - 7:45"/>
+            </div>
+            <div>
+              <label class="text-sm font-bold">الصلاة (حسب الدوام)</label>
+              <input id="t_prayer" class="mt-1 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80" placeholder="مثال: 8:10 - 8:15"/>
+            </div>
+            <div>
+              <label class="text-sm font-bold">سلوك وانضباط</label>
+              <input id="t_behavior" class="mt-1 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80" placeholder="مثال: طوال اليوم + تقييم ختامي"/>
+            </div>
+            <div>
+              <label class="text-sm font-bold">تعزيز وتحفيز</label>
+              <input id="t_reward" class="mt-1 w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80" placeholder="مثال: 8:35 - 8:40"/>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 rounded-2xl bg-violet-50 border border-violet-200">
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ✅ <span class="font-bold text-violet-900">ملاحظة:</span>
+              الأوقات هنا تُعرض تلقائيًا داخل جدول الأيام، لتكون الخطة واضحة للطالبات ووليّ الأمر.
+            </p>
+          </div>
+        </div>
+
+        <div class="soft rounded-2xl p-4 bg-white/60">
+          <h3 class="font-extrabold text-violet-900 mb-3">🏆 نظام التحفيز والتعزيز</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-violet-200 bg-white/80 p-3">
+              <div class="font-extrabold text-violet-900">نقاط اليوم</div>
+              <ul class="mt-2 text-sm text-slate-700 space-y-1">
+                <li>📖 قرآن: <span class="font-bold">+2</span></li>
+                <li>🤲 أذكار: <span class="font-bold">+1</span></li>
+                <li>📝 مذاكرة: <span class="font-bold">+2</span></li>
+                <li>🕌 صلاة/استعداد: <span class="font-bold">+1</span></li>
+                <li>🌟 انضباط وسلوك: <span class="font-bold">+4</span></li>
+              </ul>
+              <p class="mt-2 text-xs text-slate-500">الحد الأعلى: 10 نقاط يوميًا</p>
+            </div>
+
+            <div class="rounded-2xl border border-violet-200 bg-white/80 p-3">
+              <div class="font-extrabold text-violet-900">مكافآت أسبوعية</div>
+              <ul class="mt-2 text-sm text-slate-700 space-y-1">
+                <li>⭐ 40 نقطة: شهادة “ملتزمة رمضانيًا”</li>
+                <li>🏅 60 نقطة: وسام “نجمة الانضباط”</li>
+                <li>🎁 80 نقطة: تكريم + رسالة شكر لوليّ الأمر</li>
+                <li>👑 120 نقطة: “قائدة السلوك” + شهادة نهائية</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-3 rounded-2xl bg-white/80 border border-violet-200 p-3">
+            <div class="font-extrabold text-violet-900">🎯 مسابقات رمضانية (اختاري ما يناسبك)</div>
+            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-violet-700" id="contest1"> مسابقة “أجمل تلاوة قصيرة”</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-violet-700" id="contest2"> مسابقة “أذكار اليوم” (حفظ + تطبيق)</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-violet-700" id="contest3"> مسابقة “دفتر رمضان” (تلخيص/مذاكرة)</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-violet-700" id="contest4"> مسابقة “أفضل سلوك” داخل الصف</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Tracking -->
+    <section class="card rounded-3xl p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-violet-900">📅 متابعة الأيام (1 إلى 19 رمضان)</h2>
+          <p class="text-slate-700 mt-1">علّمي الإنجازات يوميًا، واكتبي ملاحظة قصيرة. يتم حفظ البيانات تلقائيًا على نفس الجهاز.</p>
+        </div>
+
+        <div class="no-print flex flex-col sm:flex-row gap-2">
+          <div class="rounded-xl bg-white/70 border border-violet-200 px-3 py-2">
+            <div class="text-xs text-slate-500">إجمالي النقاط</div>
+            <div class="text-2xl font-extrabold text-violet-900"><span id="totalPoints">0</span> ⭐</div>
+          </div>
+          <button id="makeCertificate" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+            🏅 إنشاء شهادة
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 overflow-x-auto rounded-2xl border border-violet-200 bg-white/60">
+        <table class="min-w-[980px] w-full text-sm">
+          <thead class="bg-violet-700 text-white">
+            <tr>
+              <th class="p-3 text-right">اليوم</th>
+              <th class="p-3 text-right">📖 قرآن</th>
+              <th class="p-3 text-right">🤲 أذكار</th>
+              <th class="p-3 text-right">📝 مذاكرة</th>
+              <th class="p-3 text-right">🕌 صلاة</th>
+              <th class="p-3 text-right">🌟 انضباط</th>
+              <th class="p-3 text-right">⭐ نقاط اليوم</th>
+              <th class="p-3 text-right">ملاحظة المعلمة</th>
+              <th class="p-3 text-right">تواصل وليّ الأمر</th>
+            </tr>
+          </thead>
+          <tbody id="daysBody" class="divide-y divide-violet-100"></tbody>
+        </table>
+      </div>
+
+      <div class="mt-3 grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white/70 border border-violet-200 p-3">
+          <div class="font-extrabold text-violet-900">📌 يظهر في الجدول</div>
+          <p class="text-sm text-slate-700 mt-1">
+            القرآن: <span id="show_quran" class="font-bold"></span> •
+            الأذكار: <span id="show_adhkar" class="font-bold"></span> •
+            المذاكرة: <span id="show_study" class="font-bold"></span> •
+            الصلاة: <span id="show_prayer" class="font-bold"></span>
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/70 border border-violet-200 p-3">
+          <div class="font-extrabold text-violet-900">💬 نموذج رسالة لوليّ الأمر</div>
+          <p class="text-sm text-slate-700 mt-1" id="parentMsg">
+            السلام عليكم 🌙<br>
+            نود إشعاركم بتقدم <span class="font-bold">الطالبة</span> في خطة رمضان (قرآن/أذكار/مذاكرة/انضباط).
+            نشكركم على دعمكم المستمر 🌟
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/70 border border-violet-200 p-3">
+          <div class="font-extrabold text-violet-900">✅ معايير الانضباط اليومية</div>
+          <ul class="text-sm text-slate-700 mt-1 space-y-1">
+            <li>• الالتزام بالهدوء داخل الصف</li>
+            <li>• احترام المعلمة والزميلات</li>
+            <li>• إحضار الأدوات والواجب</li>
+            <li>• المحافظة على النظافة والترتيب</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificate -->
+    <section id="certificateSection" class="card rounded-3xl p-5 hidden">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-xl font-extrabold text-violet-900">🏅 شهادة تحفيزية</h2>
+        <button class="no-print px-4 py-2 rounded-xl bg-white border border-violet-200 hover:bg-violet-50 font-bold" id="closeCert">
+          إغلاق
+        </button>
+      </div>
+
+      <div class="mt-4 rounded-3xl border-2 border-violet-300 bg-white p-6">
+        <div class="text-center">
+          <div class="text-3xl font-extrabold text-violet-900">شهادة شكر وتقدير</div>
+          <div class="mt-2 text-slate-700">ضمن خطة الانضباط المدرسي في شهر رمضان المبارك</div>
+        </div>
+
+        <div class="mt-8 text-lg leading-relaxed text-center">
+          تُمنح هذه الشهادة للطالبة:
+          <div class="mt-3 text-2xl font-extrabold text-violet-900" id="certStudent">—</div>
+          تقديرًا لالتزامها بـ <span class="font-bold">القرآن والأذكار والمذاكرة والانضباط</span>
+          وتحقيقها مجموع نقاط قدره:
+          <div class="mt-3 text-2xl font-extrabold text-emerald-700"><span id="certPoints">0</span> ⭐</div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="text-center rounded-2xl bg-violet-50 border border-violet-200 p-4">
+            <div class="font-extrabold text-violet-900">اسم المعلمة</div>
+            <div class="mt-2 text-lg font-bold">قبل عيشة الثباتي</div>
+          </div>
+          <div class="text-center rounded-2xl bg-violet-50 border border-violet-200 p-4">
+            <div class="font-extrabold text-violet-900">التاريخ</div>
+            <div class="mt-2 text-lg font-bold" id="certDate">—</div>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center text-sm text-slate-500">
+          🌙 “وَقُل رَّبِّ زِدْنِي عِلْمًا” — مع تمنياتنا بدوام التوفيق
+        </div>
+      </div>
+
+      <div class="no-print mt-4 flex justify-center">
+        <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-bold">
+          🖨️ طباعة الشهادة
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 pb-8 text-center text-sm text-slate-600">
+    تم إنشاء هذه الخطة لتكون جاهزة للعرض والطباعة والمتابعة اليومية ✅
+  </footer>
+
+<script>
+  // ---------- Helpers ----------
+  const LS_KEY = "ramadan_discipline_grade2_v1";
+  const $ = (id) => document.getElementById(id);
+
+  function todayText(){
+    const d = new Date();
+    const fmt = new Intl.DateTimeFormat('ar-SA-u-nu-latn', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    return fmt.format(d);
+  }
+
+  function loadState(){
+    try{
+      return JSON.parse(localStorage.getItem(LS_KEY)) || {};
+    }catch(e){
+      return {};
+    }
+  }
+
+  function saveState(state){
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+  }
+
+  function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+  // ---------- Defaults ----------
+  const defaultTimes = {
+    quran: "7:10 - 7:20",
+    adhkar: "7:20 - 7:25",
+    study: "7:25 - 7:45",
+    prayer: "8:10 - 8:15",
+    behavior: "طوال اليوم + تقييم ختامي",
+    reward: "8:35 - 8:40"
+  };
+
+  const pointsMap = { quran:2, adhkar:1, study:2, prayer:1, behavior:4 };
+
+  // ---------- Build Days ----------
+  const DAYS_COUNT = 19; // غطّينا (1 إلى 19). إذا تبين 18 احذفي يوم 19 بتغيير الرقم إلى 18.
+  function buildTable(state){
+    const tbody = $("daysBody");
+    tbody.innerHTML = "";
+
+    const times = state.times || defaultTimes;
+
+    for(let day=1; day<=DAYS_COUNT; day++){
+      const row = document.createElement("tr");
+      row.className = "bg-white/70 hover:bg-violet-50/70 transition";
+
+      const dayData = (state.days && state.days[day]) ? state.days[day] : {};
+
+      const cellDay = `
+        <td class="p-3 font-extrabold text-violet-900">
+          اليوم ${day}
+          <div class="mt-1 text-xs text-slate-500">
+            📖 ${times.quran} • 🤲 ${times.adhkar}<br>
+            📝 ${times.study} • 🕌 ${times.prayer}
+          </div>
+        </td>
+      `;
+
+      const mkCheck = (key, label) => {
+        const checked = dayData[key] ? "checked" : "";
+        return `
+          <td class="p-3">
+            <label class="flex items-center gap-2">
+              <input data-day="${day}" data-key="${key}" type="checkbox" class="accent-violet-700 w-4 h-4" ${checked}>
+              <span class="text-slate-700">${label}</span>
+            </label>
+          </td>
+        `;
+      };
+
+      const noteVal = (dayData.note ?? "");
+      const parentVal = (dayData.parent ?? "");
+
+      const points = calcDayPoints(dayData);
+
+      const cellPoints = `
+        <td class="p-3">
+          <div class="font-extrabold text-violet-900 text-lg"><span id="pts_${day}">${points}</span> ⭐</div>
+          <div class="text-xs text-slate-500">من 10</div>
+        </td>
+      `;
+
+      const cellNote = `
+        <td class="p-3">
+          <input data-day="${day}" data-key="note" value="${escapeHtml(noteVal)}"
+            class="w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80 outline-none focus:ring-2 focus:ring-violet-300"
+            placeholder="مثال: التزمت بالهدوء / أحسنت المشاركة"/>
+        </td>
+      `;
+
+      const cellParent = `
+        <td class="p-3">
+          <select data-day="${day}" data-key="parent"
+            class="w-full rounded-xl border border-violet-200 px-3 py-2 bg-white/80 outline-none focus:ring-2 focus:ring-violet-300">
+            ${selectOpt("", "—")}
+            ${selectOpt("تم التواصل", "تم التواصل ✅", parentVal)}
+            ${selectOpt("رسالة شكر", "رسالة شكر 🌟", parentVal)}
+            ${selectOpt("تنبيه لطيف", "تنبيه لطيف 🤍", parentVal)}
+            ${selectOpt("بحاجة متابعة", "بحاجة متابعة 📌", parentVal)}
+          </select>
+        </td>
+      `;
+
+      row.innerHTML =
+        cellDay +
+        mkCheck("quran","تم") +
+        mkCheck("adhkar","تم") +
+        mkCheck("study","تم") +
+        mkCheck("prayer","تم") +
+        mkCheck("behavior","ممتاز") +
+        cellPoints +
+        cellNote +
+        cellParent;
+
+      tbody.appendChild(row);
+    }
+
+    updateTotals(state);
+  }
+
+  function selectOpt(val, label, selectedVal){
+    const selected = (val === selectedVal) ? "selected" : "";
+    return `<option value="${escapeHtml(val)}" ${selected}>${label}</option>`;
+  }
+
+  function calcDayPoints(dayData){
+    let p = 0;
+    if(dayData.quran) p += pointsMap.quran;
+    if(dayData.adhkar) p += pointsMap.adhkar;
+    if(dayData.study) p += pointsMap.study;
+    if(dayData.prayer) p += pointsMap.prayer;
+    if(dayData.behavior) p += pointsMap.behavior;
+    return clamp(p,0,10);
+  }
+
+  function updateTotals(state){
+    let total = 0;
+    for(let day=1; day<=DAYS_COUNT; day++){
+      const d = (state.days && state.days[day]) ? state.days[day] : {};
+      total += calcDayPoints(d);
+      const ptsEl = $("pts_"+day);
+      if(ptsEl) ptsEl.textContent = calcDayPoints(d);
+    }
+    $("totalPoints").textContent = total;
+
+    // Show times summary
+    const times = state.times || defaultTimes;
+    $("show_quran").textContent  = times.quran;
+    $("show_adhkar").textContent = times.adhkar;
+    $("show_study").textContent  = times.study;
+    $("show_prayer").textContent = times.prayer;
+
+    // Parent message dynamic
+    const sName = (state.studentName || "الطالبة");
+    $("parentMsg").innerHTML =
+      `السلام عليكم 🌙<br>
+      نود إشعاركم بتقدم <span class="font-bold">${escapeHtml(sName)}</span> في خطة رمضان (قرآن/أذكار/مذاكرة/انضباط).<br>
+      نشكركم على دعمكم المستمر 🌟`;
+  }
+
+  // prevent HTML injection in inputs rendering
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, m => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[m]));
+  }
+
+  // ---------- Wiring ----------
+  const state = loadState();
+  $("today").textContent = todayText();
+
+  // load fields
+  $("studentName").value = state.studentName || "";
+  $("className").value   = state.className || "";
+  $("parentName").value  = state.parentName || "";
+
+  // contests
+  ["contest1","contest2","contest3","contest4"].forEach(id=>{
+    const el = $(id);
+    el.checked = !!(state.contests && state.contests[id]);
+    el.addEventListener("change", ()=>{
+      const st = loadState();
+      st.contests = st.contests || {};
+      st.contests[id] = el.checked;
+      saveState(st);
+    });
+  });
+
+  // times
+  const times = state.times || defaultTimes;
+  $("t_quran").value    = times.quran;
+  $("t_adhkar").value   = times.adhkar;
+  $("t_study").value    = times.study;
+  $("t_prayer").value   = times.prayer;
+  $("t_behavior").value = times.behavior;
+  $("t_reward").value   = times.reward;
+
+  $("fillSuggested").addEventListener("click", ()=>{
+    $("t_quran").value    = defaultTimes.quran;
+    $("t_adhkar").value   = defaultTimes.adhkar;
+    $("t_study").value    = defaultTimes.study;
+    $("t_prayer").value   = defaultTimes.prayer;
+    $("t_behavior").value = defaultTimes.behavior;
+    $("t_reward").value   = defaultTimes.reward;
+  });
+
+  $("saveTimes").addEventListener("click", ()=>{
+    const st = loadState();
+    st.times = {
+      quran: $("t_quran").value.trim(),
+      adhkar: $("t_adhkar").value.trim(),
+      study: $("t_study").value.trim(),
+      prayer: $("t_prayer").value.trim(),
+      behavior: $("t_behavior").value.trim(),
+      reward: $("t_reward").value.trim()
+    };
+    saveState(st);
+    buildTable(st);
+  });
+
+  // student fields save
+  ["studentName","className","parentName"].forEach(id=>{
+    $(id).addEventListener("input", ()=>{
+      const st = loadState();
+      st.studentName = $("studentName").value.trim();
+      st.className   = $("className").value.trim();
+      st.parentName  = $("parentName").value.trim();
+      saveState(st);
+      updateTotals(st);
+    });
+  });
+
+  // reset
+  $("resetBtn").addEventListener("click", ()=>{
+    if(confirm("متأكدة؟ سيتم حذف جميع العلامات والملاحظات.")){
+      localStorage.removeItem(LS_KEY);
+      location.reload();
+    }
+  });
+
+  // delegate changes for table
+  document.addEventListener("change", (e)=>{
+    const t = e.target;
+    if(!t.dataset || !t.dataset.day || !t.dataset.key) return;
+
+    const day = Number(t.dataset.day);
+    const key = t.dataset.key;
+
+    const st = loadState();
+    st.days = st.days || {};
+    st.days[day] = st.days[day] || {};
+
+    if(t.type === "checkbox"){
+      st.days[day][key] = t.checked;
+    }else if(t.tagName === "SELECT"){
+      st.days[day][key] = t.value;
+    }
+    saveState(st);
+    updateTotals(st);
+  });
+
+  document.addEventListener("input", (e)=>{
+    const t = e.target;
+    if(!t.dataset || !t.dataset.day || !t.dataset.key) return;
+    const day = Number(t.dataset.day);
+    const key = t.dataset.key;
+    if(key !== "note") return;
+
+    const st = loadState();
+    st.days = st.days || {};
+    st.days[day] = st.days[day] || {};
+    st.days[day][key] = t.value;
+    saveState(st);
+  });
+
+  // certificate
+  $("makeCertificate").addEventListener("click", ()=>{
+    const st = loadState();
+    const sName = (st.studentName || "—");
+    let total = 0;
+    for(let day=1; day<=DAYS_COUNT; day++){
+      const d = (st.days && st.days[day]) ? st.days[day] : {};
+      total += calcDayPoints(d);
+    }
+    $("certStudent").textContent = sName;
+    $("certPoints").textContent = total;
+    $("certDate").textContent = todayText();
+
+    $("certificateSection").classList.remove("hidden");
+    window.scrollTo({ top: $("certificateSection").offsetTop - 20, behavior: "smooth" });
+  });
+
+  $("closeCert").addEventListener("click", ()=>{
+    $("certificateSection").classList.add("hidden");
+  });
+
+  // initial build
+  buildTable(state);
+</script>
+</body>
+</html>
